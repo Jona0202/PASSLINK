@@ -53,7 +53,7 @@
     "priceCurrency": "PEN",
     "lowPrice": "13",
     "highPrice": "204",
-    "offerCount": "38"
+    "offerCount": "39"
   }
 }
 </script>
@@ -275,7 +275,7 @@ html{scroll-behavior:smooth;}
 <!-- HERO -->
 <section id="inicio" class="pt-16 pb-10 px-4 text-center max-w-3xl mx-auto relative">
   <div class="inline-flex items-center gap-2 glass text-accent-light text-xs font-semibold px-4 py-1.5 rounded-full mb-5">
-    <i class="fa-solid fa-bolt text-amber-300"></i> Ofertas Julio 2026 &middot; Todo LATAM 🌎
+    <i class="fa-solid fa-bolt text-amber-300"></i> Promociones destacadas &middot; Todo LATAM 🌎
   </div>
   <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight text-white mb-3 font-display">
     Tus cuentas premium de <span class="text-gradient-ai">IA</span> y <span class="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Streaming</span>, listas en minutos
@@ -637,13 +637,13 @@ const FEATURES = { cart: false, yapeQR: false, userBalance: false };
 const DEFAULT_PRODUCTS = [
   {
     id:"chatgpt-plus", category:"ai",
-    name:"ChatGPT Plus", subtitle:"Perfil Privado · Acceso Total",
-    description:"Accede a ChatGPT Plus mediante un perfil privado y exclusivo. Usa el poder de GPT-4o para redacción, análisis y resolución de problemas. Genera imágenes con DALL-E 3 sin límites. Acceso ilimitado las 24 horas, todos los días.",
-    imageUrl:"assets/chatgpt.png",
-    features:["Perfil Privado exclusivo","GPT-4o completo sin límites","DALL-E 3 integrado","Acceso ilimitado 24/7"],
-    pricePEN:26, priceUSD:7.50,
+    name:"ChatGPT Plus", subtitle:"Cuenta privada · Herramientas premium",
+    description:"Disfruta ChatGPT Plus en una cuenta de uso privado. Accede a la familia GPT-5.6 —incluidos Sol, Terra y Luna según disponibilidad— y a herramientas premium para crear imágenes, analizar archivos, investigar y programar. Funciones y límites sujetos al plan oficial.",
+    imageUrl:"assets/chatgpt-plus-v2.png",
+    features:["Cuenta de uso privado","GPT-5.6 Sol, Terra y Luna*","Creación de imágenes y análisis de archivos*","Investigación y programación con IA","Activación rápida y soporte PassLink","*Disponibilidad y límites sujetos al plan oficial"],
+    pricePEN:30, priceUSD:8.50,
     badgeText:"Top IA", iconClass:"fa-solid fa-robot",
-    gradient:"from-emerald-500 to-teal-400", stock:"available", highlighted:false
+    gradient:"from-emerald-500 to-teal-400", stock:"available", highlighted:true
   },
   {
     id:"netflix-premium", category:"streaming",
@@ -683,7 +683,7 @@ const DEFAULT_PRODUCTS = [
     features:["18 Meses de acceso ininterrumpido","Cuenta personal directa","IA multimodal (texto, imágenes, código)","Integración nativa con Google Workspace","Prioridad en nuevos modelos Gemini"],
     pricePEN:45, priceUSD:13.00,
     badgeText:"Más vendido", iconClass:"fa-solid fa-wand-magic-sparkles",
-    gradient:"from-blue-600 to-indigo-400", stock:"available", highlighted:true
+    gradient:"from-blue-600 to-indigo-400", stock:"available", highlighted:false
   },
   {
     id:"capcut-6m-individual", category:"software",
@@ -734,6 +734,26 @@ const DEFAULT_PRODUCTS = [
     pricePEN:20, priceUSD:5.90,
     badgeText:"Disponible", iconClass:"fa-brands fa-spotify",
     gradient:"from-slate-950 via-[#0a2d1d] to-slate-950", stock:"low", highlighted:false, isLogoOnly:false
+  },
+  {
+    id:"youtube-premium-3m", category:"streaming",
+    name:"YouTube Premium — 3 Meses", subtitle:"Slot · En tu cuenta Google",
+    description:"Activa YouTube Premium durante 3 meses en tu propia cuenta Google, sujeto a elegibilidad del plan familiar. Disfruta videos sin anuncios, reproducción en segundo plano, descargas y YouTube Music Premium.",
+    imageUrl:"assets/youtube.svg",
+    features:["3 meses en tu cuenta Google","Sin anuncios, segundo plano y descargas","YouTube Music Premium incluido","Requiere cuenta Google personal y mismo domicilio","Sin otro grupo familiar ni cambio en 12 meses"],
+    pricePEN:30, priceUSD:8.50,
+    badgeText:"3 meses", iconClass:"fa-brands fa-youtube",
+    gradient:"from-red-600 to-rose-500", stock:"available", highlighted:true, isLogoOnly:true
+  },
+  {
+    id:"youtube-premium-6m", category:"streaming",
+    name:"YouTube Premium — 6 Meses", subtitle:"Slot · Mejor valor · En tu cuenta Google",
+    description:"Activa YouTube Premium durante 6 meses en tu propia cuenta Google, sujeto a elegibilidad del plan familiar. Disfruta videos sin anuncios, reproducción en segundo plano, descargas y YouTube Music Premium.",
+    imageUrl:"assets/youtube.svg",
+    features:["6 meses en tu cuenta Google","Ahorra S/ 15 frente a dos planes de 3 meses","Sin anuncios, segundo plano y YouTube Music","Requiere cuenta Google personal y mismo domicilio","Sin otro grupo familiar ni cambio en 12 meses"],
+    pricePEN:45, priceUSD:12.75,
+    badgeText:"Ahorra S/ 15", iconClass:"fa-brands fa-youtube",
+    gradient:"from-red-600 to-rose-500", stock:"available", highlighted:true, isLogoOnly:true
   }
 ];
 
@@ -1074,34 +1094,26 @@ document.getElementById('sort-select').addEventListener('change',e=>{
 
 // ── CAROUSEL ────────────────────────────────────────────────
 let carouselIdx=0;
-let totalSlides=3;
+let totalSlides=2;
 let carouselTimer;
 
 // Slides por defecto (si data.json no trae slides)
 const DEFAULT_SLIDES = [
   {
     type:'gradient',
-    badge:'🔥 Más vendido del mes',
-    gradient:'linear-gradient(135deg,#4f46e5 0%,#7c3aed 60%,#9333ea 100%)',
-    title:'Gemini Pro — 18 meses<br>en tu cuenta personal',
-    subtitle:'5 TB Cloud · Workspace incluido · Sin invitación',
-    price:'S/. 45 <span style="font-size:13px;opacity:.7">/ US$ 13.00</span>'
+    badge:'🤖 IA destacada',
+    gradient:'linear-gradient(135deg,#059669 0%,#0891b2 55%,#4f46e5 100%)',
+    title:'ChatGPT Plus<br>en cuenta privada',
+    subtitle:'GPT-5.6 Sol · Terra · Luna* · Imágenes y archivos',
+    price:'S/. 30'
   },
   {
     type:'gradient',
-    badge:'🤖 Top Inteligencia Artificial',
-    gradient:'linear-gradient(135deg,#059669 0%,#0891b2 100%)',
-    title:'ChatGPT Plus — Perfil privado,<br>sin límites, todo el día',
-    subtitle:'GPT-4o · DALL-E 3 · Acceso ilimitado 24/7',
-    price:'S/. 26 <span style="font-size:13px;opacity:.7">/ US$ 7.50</span>'
-  },
-  {
-    type:'gradient',
-    badge:'🎬 Combo Streaming LATAM',
+    badge:'🎬 Streaming destacado',
     gradient:'linear-gradient(135deg,#dc2626 0%,#ea580c 100%)',
-    title:'Netflix + Disney+ &amp; Star+<br>desde S/. 15',
-    subtitle:'Perfiles 100% privados · Ultra HD 4K · Para toda LATAM',
-    price:'Desde S/. 15'
+    title:'YouTube Premium<br>en tu cuenta Google',
+    subtitle:'3 meses S/. 30 · 6 meses S/. 45 · Sujeto a elegibilidad',
+    price:'Desde S/. 30'
   }
 ];
 
@@ -1374,7 +1386,7 @@ const DEFAULT_REFERENCES = [
     id: "ref-2",
     title: "Activación ChatGPT Plus Perfil Privado",
     date: "Ayer",
-    description: "Captura de chat con cliente de Lima confirmando el correcto acceso a su perfil exclusivo de ChatGPT Plus con GPT-4o habilitado.",
+    description: "Captura de chat con cliente de Lima confirmando el correcto acceso a su cuenta privada de ChatGPT Plus con modelos avanzados habilitados.",
     imageUrl: "https://images.unsplash.com/photo-1618005198143-e5283b519a7f?w=600&auto=format&fit=crop&q=60"
   },
   {
