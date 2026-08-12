@@ -409,7 +409,7 @@ body{font-family:'Inter',sans-serif;background:#f1f5f9;}
 
 <script>
 const ADMIN_PW_KEY='passlink_admin_pw';
-const PRODUCTS_KEY='passlink_products_v5';
+const PRODUCTS_KEY='passlink_products_v6';
 const CONFIG_KEY='passlink_config_v5';
 
 const DEFAULT_PRODUCTS=[
@@ -765,7 +765,7 @@ function renderProductTable(){
   document.getElementById('product-table').innerHTML=`
     <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left text-gray-400 text-xs border-b"><th class="pb-3 pr-4">Imagen</th><th class="pb-3 pr-4">Producto</th><th class="pb-3 pr-4">Precio</th><th class="pb-3 pr-4">Stock</th><th class="pb-3">Acciones</th></tr></thead><tbody>${p.map((x,i)=>`
     <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors ${x.hidden ? 'opacity-50 bg-slate-50' : ''}">
-      <td class="py-3 pr-4"><img src="${esc(x.imageUrl)}" alt="${esc(x.name)}" class="w-14 h-10 object-cover rounded-lg" onerror="this.style.display='none'"></td>
+      <td class="py-3 pr-4"><img src="${esc(x.cardImageUrl||x.imageUrl)}" alt="${esc(x.name)}" class="w-14 h-10 object-cover rounded-lg" loading="lazy" decoding="async" onerror="this.style.display='none'"></td>
       <td class="py-3 pr-4">
         <div class="font-bold text-navy flex items-center gap-1.5">
           ${esc(x.name)}
@@ -863,6 +863,7 @@ async function saveProduct(){
   const pen=parseFloat(document.getElementById('f-pen').value);
   const usd=parseFloat(document.getElementById('f-usd').value);
   if(!name||isNaN(pen)||isNaN(usd)){alert('Completa los campos obligatorios.');return;}
+  const existingProduct=editId?getProducts().find(product=>product.id===editId):null;
   
   const btn = document.querySelector('#form-modal button.btn-primary');
   const origHTML = btn.innerHTML;
@@ -884,13 +885,15 @@ async function saveProduct(){
         btn.innerHTML = origHTML;
         return;
       } else {
-        const oldP = getProducts().find(x=>x.id===editId);
-        if (oldP) imgUrl = oldP.imageUrl;
+        if (existingProduct) imgUrl = existingProduct.imageUrl;
       }
     }
 
     const feats=document.getElementById('f-feats').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    // Conserva campos de presentación administrados por el sitio
+    // (cardImageUrl y cardHighlights) cuando se edita precio o contenido.
     const obj={
+      ...(existingProduct||{}),
       id:editId||(name.toLowerCase().replace(/\s+/g,'-')+'-'+Date.now()),
       category:document.getElementById('f-cat').value,
       name, subtitle:document.getElementById('f-subtitle').value,

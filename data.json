@@ -1,5 +1,5 @@
 {
-  "version": "v3",
+  "version": "v4",
   "config": {
     "whatsapp": "17279103889"
   },
@@ -26,7 +26,13 @@
       "gradient": "from-emerald-500 to-teal-400",
       "stock": "available",
       "highlighted": true,
-      "hidden": false
+      "hidden": false,
+      "cardImageUrl": "assets/cards/chatgpt-plus.svg",
+      "cardHighlights": [
+        "Cuenta privada para uso personal",
+        "GPT-5.6 según disponibilidad*",
+        "Imágenes, archivos e investigación*"
+      ]
     },
     {
       "id": "netflix-premium",
@@ -49,7 +55,13 @@
       "stock": "low",
       "highlighted": false,
       "hidden": false,
-      "isLogoOnly": false
+      "isLogoOnly": false,
+      "cardImageUrl": "assets/cards/netflix-premium.svg",
+      "cardHighlights": [
+        "Perfil independiente y personalizado",
+        "Calidad 4K en títulos compatibles",
+        "Recomendaciones solo para tu perfil"
+      ]
     },
     {
       "id": "disney-star",
@@ -70,7 +82,13 @@
       "iconClass": "fa-solid fa-hat-wizard",
       "gradient": "from-indigo-500 to-blue-400",
       "stock": "available",
-      "highlighted": false
+      "highlighted": false,
+      "cardImageUrl": "assets/cards/disney-star.svg",
+      "cardHighlights": [
+        "Disney, Pixar, Marvel y Star Wars",
+        "Series, películas y entretenimiento",
+        "Perfil combo personalizable"
+      ]
     },
     {
       "id": "perplexity-pro-1y",
@@ -87,13 +105,19 @@
         "Modo Focus para búsquedas especializadas"
       ],
       "pricePEN": 204,
-      "priceUSD": 59.0,
+      "priceUSD": 59,
       "badgeText": "Nuevo",
       "iconClass": "fa-solid fa-magnifying-glass-chart",
       "gradient": "from-slate-950 via-[#0d2a24] to-slate-950",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/perplexity-pro-1y.svg",
+      "cardHighlights": [
+        "Respuestas respaldadas con fuentes",
+        "Búsqueda Pro y análisis de archivos",
+        "Acceso ampliado a modelos avanzados"
+      ]
     },
     {
       "id": "gemini-pro-18m",
@@ -110,13 +134,19 @@
         "Prioridad en nuevos modelos Gemini"
       ],
       "pricePEN": 45,
-      "priceUSD": 13.0,
+      "priceUSD": 13,
       "badgeText": "Más vendido",
       "iconClass": "fa-solid fa-wand-magic-sparkles",
       "gradient": "from-blue-600 to-indigo-400",
       "stock": "available",
       "highlighted": false,
-      "hidden": false
+      "hidden": false,
+      "cardImageUrl": "assets/cards/gemini-pro-18m.svg",
+      "cardHighlights": [
+        "18 meses de acceso",
+        "Texto, imágenes y código",
+        "Integración con Workspace"
+      ]
     },
     {
       "id": "capcut-6m-individual",
@@ -139,7 +169,13 @@
       "gradient": "from-slate-950 via-[#0a232f] to-slate-950",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/capcut-6m-individual.svg",
+      "cardHighlights": [
+        "Exportación 4K y recursos premium",
+        "Subtítulos y edición asistida por IA",
+        "6 meses Pro Individual"
+      ]
     },
     {
       "id": "capcut-1m-pro-fw",
@@ -162,7 +198,13 @@
       "gradient": "from-slate-950 via-[#0a232f] to-slate-950",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/capcut-1m-pro-fw.svg",
+      "cardHighlights": [
+        "Reposición PassLink en vigencia",
+        "Exportación 4K y recursos premium",
+        "Herramientas Pro durante un mes"
+      ]
     },
     {
       "id": "supergrok-3m",
@@ -185,7 +227,13 @@
       "gradient": "from-slate-950 via-slate-900 to-neutral-950",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": false
+      "isLogoOnly": false,
+      "cardImageUrl": "assets/cards/supergrok-3m.svg",
+      "cardHighlights": [
+        "Acceso ampliado a modelos de Grok",
+        "Búsqueda actual y razonamiento",
+        "3 meses con garantía PassLink"
+      ]
     },
     {
       "id": "gamma-1m-ultra",
@@ -208,7 +256,13 @@
       "gradient": "from-slate-950 via-[#27143a] to-slate-950",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/gamma-1m-ultra.svg",
+      "cardHighlights": [
+        "Presentaciones y documentos con IA",
+        "Exportación sin marca a PPT y PDF",
+        "1 mes del plan Ultra"
+      ]
     },
     {
       "id": "spotify-3m",
@@ -232,7 +286,13 @@
       "stock": "low",
       "highlighted": false,
       "hidden": false,
-      "isLogoOnly": false
+      "isLogoOnly": false,
+      "cardImageUrl": "assets/cards/spotify-3m.svg",
+      "cardHighlights": [
+        "Música sin anuncios",
+        "Descargas para escuchar sin conexión",
+        "3 meses Individual"
+      ]
     },
     {
       "id": "youtube-premium-3m",
@@ -256,7 +316,13 @@
       "stock": "available",
       "highlighted": true,
       "hidden": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/youtube-premium-3m.svg",
+      "cardHighlights": [
+        "Videos y música sin interrupciones",
+        "Descargas y reproducción en segundo plano",
+        "YouTube Music Premium incluido"
+      ]
     },
     {
       "id": "youtube-premium-6m",
@@ -280,7 +346,13 @@
       "stock": "available",
       "highlighted": true,
       "hidden": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/youtube-premium-6m.svg",
+      "cardHighlights": [
+        "Ahorra S/ 15",
+        "Descargas y reproducción en segundo plano",
+        "YouTube Music Premium incluido"
+      ]
     },
     {
       "id": "prime-video-1m",
@@ -303,7 +375,13 @@
       "gradient": "from-sky-600 to-blue-500",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/prime-video-1m.svg",
+      "cardHighlights": [
+        "Amazon Originals y cine por streaming",
+        "Descargas en títulos compatibles",
+        "Perfil privado por 30 días"
+      ]
     },
     {
       "id": "coursera-plus-12m",
@@ -326,7 +404,13 @@
       "gradient": "from-blue-600 to-indigo-500",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/coursera-plus-12m.svg",
+      "cardHighlights": [
+        "Más de 10 mil cursos incluidos",
+        "Certificados en cursos completados",
+        "12 meses de acceso Plus"
+      ]
     },
     {
       "id": "duolingo-super-1m",
@@ -349,7 +433,13 @@
       "gradient": "from-green-500 to-emerald-400",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/duolingo-super-1m.svg",
+      "cardHighlights": [
+        "Lecciones sin anuncios ni pausas",
+        "Corazones ilimitados para practicar",
+        "Repaso personalizado de errores"
+      ]
     },
     {
       "id": "adobe-cc-30d-nw",
@@ -371,7 +461,13 @@
       "gradient": "from-rose-600 to-red-500",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/adobe-cc-30d-nw.svg",
+      "cardHighlights": [
+        "Todas las apps Creative Cloud",
+        "Photoshop, Illustrator y Premiere",
+        "30 días · sin garantía"
+      ]
     },
     {
       "id": "adobe-cc-1m-fw",
@@ -393,7 +489,13 @@
       "gradient": "from-red-700 to-rose-600",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/adobe-cc-1m-fw.svg",
+      "cardHighlights": [
+        "Todas las apps Creative Cloud",
+        "Garantía y reposición incluidas",
+        "Uso en escritorio y web"
+      ]
     },
     {
       "id": "photoshop-web-6m",
@@ -409,13 +511,19 @@
         "Ideal para ediciones rápidas"
       ],
       "pricePEN": 21,
-      "priceUSD": 6.0,
+      "priceUSD": 6,
       "badgeText": "Nuevo",
       "iconClass": "fa-solid fa-image",
       "gradient": "from-blue-800 to-cyan-600",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/photoshop-web-6m.svg",
+      "cardHighlights": [
+        "Edición desde el navegador",
+        "Relleno generativo con IA",
+        "6 meses sin instalación"
+      ]
     },
     {
       "id": "spotify-6m",
@@ -431,13 +539,19 @@
         "Calidad Very High (320kbps)"
       ],
       "pricePEN": 59,
-      "priceUSD": 17.0,
+      "priceUSD": 17,
       "badgeText": "Popular",
       "iconClass": "fa-brands fa-spotify",
       "gradient": "from-green-600 to-emerald-500",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/spotify-6m.svg",
+      "cardHighlights": [
+        "Música sin anuncios",
+        "Descargas para escuchar sin conexión",
+        "6 meses Individual"
+      ]
     },
     {
       "id": "notion-business-6m",
@@ -459,7 +573,13 @@
       "gradient": "from-slate-800 to-neutral-600",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/notion-business-6m.svg",
+      "cardHighlights": [
+        "Docs, proyectos, wikis y bases",
+        "Teamspaces privados y permisos",
+        "6 meses Business"
+      ]
     },
     {
       "id": "notion-business-12m",
@@ -481,7 +601,13 @@
       "gradient": "from-neutral-800 to-slate-600",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/notion-business-12m.svg",
+      "cardHighlights": [
+        "Docs, proyectos, wikis y bases",
+        "Permisos y espacios privados",
+        "12 meses Business"
+      ]
     },
     {
       "id": "surfshark-2m",
@@ -503,7 +629,13 @@
       "gradient": "from-teal-600 to-cyan-500",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/surfshark-2m.svg",
+      "cardHighlights": [
+        "Dispositivos ilimitados",
+        "Navegación cifrada y privada",
+        "Código por 2 meses"
+      ]
     },
     {
       "id": "crunchyroll-megafan-1m",
@@ -519,13 +651,19 @@
         "4 pantallas y descargas offline"
       ],
       "pricePEN": 14,
-      "priceUSD": 4.0,
+      "priceUSD": 4,
       "badgeText": "Anime",
       "iconClass": "fa-solid fa-tv",
       "gradient": "from-orange-600 to-amber-500",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/crunchyroll-megafan-1m.svg",
+      "cardHighlights": [
+        "Anime sin anuncios en calidad HD",
+        "Hasta cuatro dispositivos",
+        "Descargas para ver sin conexión"
+      ]
     },
     {
       "id": "genie-ai-pro-1m",
@@ -547,7 +685,13 @@
       "gradient": "from-violet-600 to-purple-500",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/genie-ai-pro-1m.svg",
+      "cardHighlights": [
+        "Chat multimodelo para trabajo y estudio",
+        "Búsqueda y análisis de documentos",
+        "Generación y edición de imágenes"
+      ]
     },
     {
       "id": "lovable-pro-1m",
@@ -569,7 +713,13 @@
       "gradient": "from-pink-600 to-rose-500",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/lovable-pro-1m.svg",
+      "cardHighlights": [
+        "Crea apps y sitios con prompts",
+        "Edición visual y código generado",
+        "Sincronización con GitHub"
+      ]
     },
     {
       "id": "cursor-pro-1m",
@@ -591,7 +741,13 @@
       "gradient": "from-slate-900 to-zinc-700",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/cursor-pro-1m.svg",
+      "cardHighlights": [
+        "Editor basado en VS Code con agentes",
+        "Autocompletado de código avanzado",
+        "Uso de agentes según el plan"
+      ]
     },
     {
       "id": "figma-pro-1m",
@@ -613,7 +769,13 @@
       "gradient": "from-fuchsia-600 to-orange-500",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/figma-pro-1m.svg",
+      "cardHighlights": [
+        "Diseño UI/UX colaborativo",
+        "Prototipado y Dev Mode avanzados",
+        "Bibliotecas compartidas de equipo"
+      ]
     },
     {
       "id": "microsoft-365-premium",
@@ -629,13 +791,19 @@
         "12 meses de vigencia"
       ],
       "pricePEN": 124,
-      "priceUSD": 36.0,
+      "priceUSD": 36,
       "badgeText": "Oficial",
       "iconClass": "fa-brands fa-microsoft",
       "gradient": "from-orange-600 to-red-500",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/microsoft-365-premium.svg",
+      "cardHighlights": [
+        "Word, Excel, PowerPoint y Outlook",
+        "Almacenamiento según el plan",
+        "12 meses con garantía PassLink"
+      ]
     },
     {
       "id": "linkedin-premium",
@@ -657,7 +825,13 @@
       "gradient": "from-sky-700 to-blue-600",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/linkedin-premium.svg",
+      "cardHighlights": [
+        "Mensajes InMail a reclutadores",
+        "LinkedIn Learning incluido",
+        "Ve quién visitó tu perfil"
+      ]
     },
     {
       "id": "google-ai-pro-12m",
@@ -679,7 +853,13 @@
       "gradient": "from-blue-600 to-cyan-400",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/google-ai-pro-12m.svg",
+      "cardHighlights": [
+        "Gemini y límites de uso ampliados",
+        "Integración con Gmail y Docs",
+        "Almacenamiento según el plan"
+      ]
     },
     {
       "id": "n8n-starter-12m",
@@ -701,7 +881,13 @@
       "gradient": "from-rose-600 to-pink-500",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/n8n-starter-12m.svg",
+      "cardHighlights": [
+        "Automatiza procesos entre tus apps",
+        "Flujos con código y herramientas IA",
+        "12 meses del plan Starter"
+      ]
     },
     {
       "id": "elevenlabs-creator-12m",
@@ -717,13 +903,19 @@
         "Licencia de uso comercial"
       ],
       "pricePEN": 186,
-      "priceUSD": 54.0,
+      "priceUSD": 54,
       "badgeText": "Pro",
       "iconClass": "fa-solid fa-microphone-lines",
       "gradient": "from-zinc-900 to-neutral-700",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/elevenlabs-creator-12m.svg",
+      "cardHighlights": [
+        "Voz profesional desde texto",
+        "Clonación de tu propia voz",
+        "Texto a voz multilingüe"
+      ]
     },
     {
       "id": "supabase-pro-12m",
@@ -739,13 +931,19 @@
         "Recursos ampliados del plan Pro"
       ],
       "pricePEN": 138,
-      "priceUSD": 40.0,
+      "priceUSD": 40,
       "badgeText": "Devs",
       "iconClass": "fa-solid fa-database",
       "gradient": "from-emerald-700 to-green-500",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/supabase-pro-12m.svg",
+      "cardHighlights": [
+        "Postgres dedicado y copias diarias",
+        "Auth, Storage y funciones Edge",
+        "12 meses del plan Pro"
+      ]
     },
     {
       "id": "gamma-pro-12m",
@@ -761,13 +959,19 @@
         "Sin marca de agua"
       ],
       "pricePEN": 131,
-      "priceUSD": 38.0,
+      "priceUSD": 38,
       "badgeText": "Anual",
       "iconClass": "fa-solid fa-person-chalkboard",
       "gradient": "from-purple-700 to-fuchsia-500",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/gamma-pro-12m.svg",
+      "cardHighlights": [
+        "Presentaciones generadas con IA",
+        "Exporta a PowerPoint y PDF",
+        "12 meses sin marca de agua"
+      ]
     },
     {
       "id": "railway-hobby-12m",
@@ -783,13 +987,19 @@
         "12 meses del plan Hobby"
       ],
       "pricePEN": 66,
-      "priceUSD": 19.0,
+      "priceUSD": 19,
       "badgeText": "Devs",
       "iconClass": "fa-solid fa-train",
       "gradient": "from-purple-900 to-indigo-700",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/railway-hobby-12m.svg",
+      "cardHighlights": [
+        "Despliegue directo desde repositorios",
+        "Apps y bases de datos en la nube",
+        "Consumo sujeto al plan Hobby"
+      ]
     },
     {
       "id": "magic-patterns-pro",
@@ -805,13 +1015,19 @@
         "Plan Pro completo"
       ],
       "pricePEN": 62,
-      "priceUSD": 18.0,
+      "priceUSD": 18,
       "badgeText": "Nuevo",
       "iconClass": "fa-solid fa-wand-magic",
       "gradient": "from-indigo-600 to-violet-500",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/magic-patterns-pro.svg",
+      "cardHighlights": [
+        "Prototipos de interfaz con IA",
+        "Descarga y sincronía con GitHub",
+        "Exportación a Figma"
+      ]
     },
     {
       "id": "gumloop-pro-12m",
@@ -827,13 +1043,19 @@
         "12 meses de acceso"
       ],
       "pricePEN": 69,
-      "priceUSD": 20.0,
+      "priceUSD": 20,
       "badgeText": "Nuevo",
       "iconClass": "fa-solid fa-arrows-spin",
       "gradient": "from-cyan-600 to-teal-500",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/gumloop-pro-12m.svg",
+      "cardHighlights": [
+        "Automatiza tareas con agentes IA",
+        "Conecta aplicaciones y datos",
+        "12 meses del plan Pro"
+      ]
     },
     {
       "id": "chatprd-pro-12m",
@@ -855,7 +1077,13 @@
       "gradient": "from-amber-600 to-orange-500",
       "stock": "available",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/chatprd-pro-12m.svg",
+      "cardHighlights": [
+        "PRDs y especificaciones con IA",
+        "Plantillas y proyectos con contexto",
+        "12 meses del plan Pro"
+      ]
     },
     {
       "id": "factory-pro-12m",
@@ -871,13 +1099,19 @@
         "12 meses del plan Pro"
       ],
       "pricePEN": 86,
-      "priceUSD": 25.0,
+      "priceUSD": 25,
       "badgeText": "Devs",
       "iconClass": "fa-solid fa-industry",
       "gradient": "from-stone-800 to-zinc-600",
       "stock": "low",
       "highlighted": false,
-      "isLogoOnly": true
+      "isLogoOnly": true,
+      "cardImageUrl": "assets/cards/factory-pro-12m.svg",
+      "cardHighlights": [
+        "Agentes de desarrollo",
+        "Tareas locales y en segundo plano",
+        "Uso medido según el plan Pro"
+      ]
     }
   ],
   "references": [
@@ -926,7 +1160,7 @@
       {
         "productId": "spotify-3m",
         "offerPEN": 14,
-        "offerUSD": 4.0
+        "offerUSD": 4
       }
     ]
   }

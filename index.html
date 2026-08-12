@@ -130,12 +130,20 @@ html{scroll-behavior:smooth;}
 .stock-low{background:rgba(234,179,8,0.16);color:#facc15;border:1px solid rgba(250,204,21,0.35);}
 .stock-out{background:rgba(239,68,68,0.16);color:#f87171;border:1px solid rgba(248,113,113,0.35);}
 
-/* ── IMAGEN DE CARD ────────────────────────────────────────── */
-.card-img-wrap{position:relative;height:160px;overflow:hidden;border-radius:1rem 1rem 0 0;}
-.card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s cubic-bezier(.4,0,.2,1);}
-.card-img-wrap:hover img{transform:scale(1.08);}
-.card-img-wrap .img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, rgba(6,8,20,0.85) 100%);}
-.card-img-fallback{width:100%;height:160px;display:none;align-items:center;justify-content:center;font-size:2.5rem;color:white;border-radius:1rem 1rem 0 0;}
+/* ── ARTE DE CARD ──────────────────────────────────────────── */
+.card-img-wrap{position:relative;aspect-ratio:8/5;overflow:hidden;border-radius:1rem 1rem 0 0;background:#090d21;isolation:isolate;}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s cubic-bezier(.4,0,.2,1),filter .4s ease;}
+.card-img-wrap:hover img{transform:scale(1.035);filter:saturate(1.08);}
+.card-img-wrap .img-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(5,7,18,.28));pointer-events:none;}
+.card-img-fallback{width:100%;height:100%;display:none;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;font-size:2.35rem;color:white;border-radius:1rem 1rem 0 0;padding:20px;}
+.card-img-fallback span{font-size:12px;font-weight:800;line-height:1.2;}
+.card-meta-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.055);border-radius:999px;padding:4px 9px;font-size:9px;font-weight:800;letter-spacing:.03em;color:rgba(231,234,246,.72);}
+.card-meta-pill.featured{background:linear-gradient(135deg,rgba(99,102,241,.24),rgba(168,85,247,.2));border-color:rgba(129,140,248,.35);color:#c7d2fe;}
+.card-price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.07);}
+.card-feature{display:flex;align-items:flex-start;gap:7px;font-size:11px;line-height:1.38;color:rgba(231,234,246,.64);}
+.card-feature:first-child{color:rgba(255,255,255,.9);font-weight:650;}
+.card-feature i{color:#67e8f9;margin-top:2px;font-size:9px;filter:drop-shadow(0 0 5px rgba(34,211,238,.35));}
+.card-more{font-size:10px;color:#a5b4fc;font-weight:700;margin-top:2px;}
 
 /* Dynamic Logo-Only Headers */
 .card-img-wrap.logo-header{display:flex !important;align-items:center !important;justify-content:center !important;}
@@ -144,6 +152,15 @@ html{scroll-behavior:smooth;}
 .modal-img-col.logo-header{display:flex !important;align-items:center !important;justify-content:center !important;height:260px !important;}
 @media(min-width:700px){.modal-img-col.logo-header{height:100% !important;min-height:480px !important;border-radius:1.75rem 0 0 1.75rem;}}
 .modal-img-col.logo-header .logo-header-img-modal{width:auto !important;height:auto !important;max-width:180px !important;max-height:180px !important;object-fit:contain !important;filter:drop-shadow(0 6px 16px rgba(0,0,0,0.6));z-index:2;}
+
+@media(max-width:640px){
+  .card-shine{backdrop-filter:none;}
+  .card-img-wrap{aspect-ratio:16/9;}
+}
+@media(prefers-reduced-motion:reduce){
+  .card-img-wrap img,.card-shine{transition:none!important;}
+  .card-img-wrap:hover img,.card-shine:hover{transform:none!important;}
+}
 
 /* ── NAV ───────────────────────────────────────────────────── */
 .nav-menu-link{font-size:14px;font-weight:600;color:rgba(231,234,246,0.7);transition:all 0.25s;white-space:nowrap;}
@@ -757,11 +774,22 @@ const DEFAULT_PRODUCTS = [
   }
 ];
 
+const DEFAULT_CARD_ART_IDS = new Set(DEFAULT_PRODUCTS.map(product=>product.id));
+function getCardImageUrl(product){
+  if(product.cardImageUrl) return product.cardImageUrl;
+  return DEFAULT_CARD_ART_IDS.has(product.id) ? `assets/cards/${product.id}.svg` : product.imageUrl;
+}
+function getCardHighlights(product){
+  return Array.isArray(product.cardHighlights) && product.cardHighlights.length
+    ? product.cardHighlights
+    : (product.features||[]).slice(0,3);
+}
+
 // ── DATA LAYER — data.json es la fuente de verdad global ──
 // localStorage solo se usa como caché temporal mientras carga
 function getProducts(){
   try{
-    const saved = localStorage.getItem('passlink_products_v5');
+    const saved = localStorage.getItem('passlink_products_v6');
     return saved ? JSON.parse(saved) : DEFAULT_PRODUCTS;
   }catch{ return DEFAULT_PRODUCTS; }
 }
@@ -1020,35 +1048,37 @@ function renderProducts(filter, search){
     const waURL=`https://wa.me/${WA}?text=${waText}`;
     const stockColors={available:'text-green-400',low:'text-yellow-400',out:'text-red-400'};
     const stockLabels={available:'Disponible',low:'Últimas unidades',out:'Agotado'};
-    const card=document.createElement('div');
+    const cardImageUrl=getCardImageUrl(p);
+    const cardHighlights=getCardHighlights(p);
+    const extraDetails=Math.max(0,(p.features||[]).length-cardHighlights.length);
+    const card=document.createElement('article');
     card.className='card-shine rounded-2xl flex flex-col transition-all duration-300 fade-in cursor-pointer overflow-hidden';
     card.style.animationDelay=`${(i%8)*0.07}s`;
     card.onclick=()=>openModal(p.id);
+    card.setAttribute('aria-label',p.name);
     card.innerHTML=`
-      <div class="card-img-wrap ${p.isLogoOnly ? 'logo-header bg-gradient-to-br ' + p.gradient : ''}">
-        ${p.isLogoOnly ? `
-          <img src="${p.imageUrl}" alt="${p.name}" class="logo-header-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        ` : `
-          <img src="${p.imageUrl}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        `}
-        <div class="card-img-fallback bg-gradient-to-br ${p.gradient}"><i class="${p.iconClass}"></i></div>
+      <div class="card-img-wrap">
+        <img src="${cardImageUrl}" alt="" width="640" height="400" ${i<4?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-img-fallback bg-gradient-to-br ${p.gradient}"><i class="${p.iconClass}"></i><span>${p.name}</span></div>
         <div class="img-overlay"></div>
-        <span style="position:absolute;top:8px;right:8px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:rgba(13,18,48,0.85);border:1px solid rgba(129,140,248,0.4);color:#a5b4fc;padding:2px 8px;border-radius:999px;">${p.badgeText}</span>
-        ${p.highlighted?'<span style="position:absolute;top:8px;left:8px;font-size:9px;font-weight:800;background:linear-gradient(135deg,#6366f1,#a855f7);color:white;padding:2px 8px;border-radius:999px;box-shadow:0 0 14px rgba(99,102,241,0.6);">⭐ Destacado</span>':''}
-        <div style="position:absolute;bottom:8px;left:10px;">
-          <span style="font-size:17px;font-weight:900;color:white;text-shadow:0 1px 6px rgba(0,0,0,0.6);">S/. ${p.pricePEN}</span>
-          <span style="font-size:10px;color:rgba(255,255,255,0.75);margin-left:4px;">/ US$${p.priceUSD.toFixed(2)}</span>
-        </div>
-        <span style="position:absolute;bottom:8px;right:10px;font-size:9px;font-weight:700;" class="${stockColors[p.stock]||'text-green-400'}">${stockLabels[p.stock]}</span>
       </div>
       <div class="p-4 flex flex-col flex-1">
+        <div class="flex items-center gap-1.5 flex-wrap mb-2.5">
+          <span class="card-meta-pill"><i class="${p.iconClass}"></i>${p.badgeText}</span>
+          ${p.highlighted?'<span class="card-meta-pill featured">⭐ Destacado</span>':''}
+        </div>
         <h3 class="text-sm font-extrabold text-white leading-snug">${p.name}</h3>
-        <p class="text-[11px] text-white/40 font-medium mb-2">${p.subtitle}</p>
-        <ul class="space-y-1 mb-4 flex-1">
-          ${p.features.slice(0,3).map(f=>`<li class="flex items-start gap-1.5 text-[11px] text-white/60"><i class="fa-solid fa-circle-check text-accent-light mt-0.5 text-[9px]"></i><span>${f}</span></li>`).join('')}
-          ${p.features.length>3?`<li class="text-[11px] text-accent-light font-semibold">+${p.features.length-3} beneficios más...</li>`:''}
+        <p class="text-[11px] text-white/40 font-medium mb-3">${p.subtitle}</p>
+        <ul class="space-y-1.5 mb-3 flex-1">
+          ${cardHighlights.slice(0,3).map(f=>`<li class="card-feature"><i class="fa-solid fa-circle-check"></i><span>${f}</span></li>`).join('')}
+          ${extraDetails>0?`<li class="card-more">+${extraDetails} detalles adicionales</li>`:''}
         </ul>
-        <button onclick="openModal('${p.id}')"
+        <div class="card-price-row">
+          <div><span class="text-xl font-black text-white">S/. ${p.pricePEN}</span><span class="text-[10px] text-white/40 ml-1">US$ ${p.priceUSD.toFixed(2)}</span></div>
+          <span class="text-[10px] font-bold ${stockColors[p.stock]||'text-green-400'}">${stockLabels[p.stock]}</span>
+        </div>
+        <button onclick="event.stopPropagation();openModal('${p.id}')"
+          aria-label="Ver detalles y comprar ${p.name}"
           class="flex items-center justify-center gap-1.5 w-full bg-gradient-to-r ${p.gradient} text-white font-bold text-xs py-2.5 rounded-xl shadow hover:shadow-lg hover:scale-[1.02] transition-all duration-200">
           <i class="fa-solid fa-eye"></i> Ver detalles y Comprar
         </button>
@@ -1207,12 +1237,11 @@ function renderFlashSale(fs){
   const track=document.getElementById('flash-track');
   track.innerHTML=items.map(({p,offPEN,offUSD,pct})=>{
     const waText=encodeURIComponent(`¡Hola PassLink LATAM! ⚡ Quiero aprovechar la OFERTA FLASH de *${p.name}* a S/. ${offPEN.toFixed(2)} (US$ ${offUSD.toFixed(2)}) antes de que termine. ¿Me brindan los métodos de pago?`);
+    const cardImageUrl=getCardImageUrl(p);
     return `<div class="flash-card" onclick="openFlashModal('${p.id}')">
-      <div class="relative h-32 overflow-hidden ${p.isLogoOnly?'bg-gradient-to-br '+p.gradient+' flex items-center justify-center':''}">
-        ${p.isLogoOnly
-          ?`<img src="${p.imageUrl}" alt="${p.name}" style="max-width:100px;max-height:68px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));" loading="lazy">`
-          :`<img src="${p.imageUrl}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy">
-             <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.05) 0%,rgba(6,8,20,0.6) 100%);"></div>`}
+      <div class="relative h-36 overflow-hidden bg-[#090d21]">
+        <img src="${cardImageUrl}" alt="" width="640" height="400" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.02) 48%,rgba(6,8,20,0.56) 100%);"></div>
         <span class="flash-off-badge">-${pct}%</span>
         <span style="position:absolute;bottom:8px;right:10px;font-size:9px;font-weight:800;background:rgba(13,18,48,0.85);border:1px solid rgba(255,255,255,0.2);color:${p.stock==='low'?'#facc15':'#4ade80'};padding:2px 8px;border-radius:999px;">${p.stock==='low'?'¡Últimas unidades!':'Disponible'}</span>
       </div>
@@ -1495,7 +1524,7 @@ async function initApp() {
       // Actualizar productos desde el servidor
       if (Array.isArray(data.products) && data.products.length) {
         PRODUCTS = data.products;
-        localStorage.setItem('passlink_products_v5', JSON.stringify(data.products));
+        localStorage.setItem('passlink_products_v6', JSON.stringify(data.products));
       }
       // Actualizar referencias desde el servidor
       if (Array.isArray(data.references)) {
